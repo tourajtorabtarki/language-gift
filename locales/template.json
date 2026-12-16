@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "code": "xx",
+    "name": "Your language",
+    "dir": "ltr",
+    "reviewed": false,
+    "safetyReviewed": false
+  },
+  "quiz": [
+    {
+      "correct": 1,
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "q": "",
+      "why": ""
+    },
+    {
+      "correct": 1,
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "q": "",
+      "why": ""
+    },
+    {
+      "correct": 0,
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "q": "",
+      "why": ""
+    },
+    {
+      "correct": 1,
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "q": "",
+      "why": ""
+    }
+  ],
+  "safety": {
+    "honestClaim": "",
+    "privacy": "",
+    "review": "",
+    "secrets": ""
+  },
+  "steps": [
+    {
+      "icon": "⬇️",
+      "text": "",
+      "title": ""
+    },
+    {
+      "icon": "✍️",
+      "text": "",
+      "title": ""
+    },
+    {
+      "icon": "🎁",
+      "text": "",
+      "title": ""
+    }
+  ],
+  "ui": {
+    "appliedNote": "",
+    "applyPreview": "",
+    "clearEditor": "",
+    "contributeIntro": "",
+    "contributeTitle": "",
+    "copied": "",
+    "copyShare": "",
+    "correct": "",
+    "dirLtr": "",
+    "dirRtl": "",
+    "downloadCard": "",
+    "downloadEn": "",
+    "downloadFa": "",
+    "downloadTemplate": "",
+    "editorHint": "",
+    "editorIntro": "",
+    "editorTitle": "",
+    "errorsFound": "",
+    "exportPack": "",
+    "footer": "",
+    "giftCard": "",
+    "honest": "",
+    "honestTitle": "",
+    "importLabel": "",
+    "importPack": "",
+    "intro": "",
+    "langIntro": "",
+    "langTitle": "",
+    "metaCode": "",
+    "metaDir": "",
+    "metaName": "",
+    "missingKeys": "",
+    "onlyMissing": "",
+    "packExport": "",
+    "progress": "",
+    "quizIntro": "",
+    "quizTitle": "",
+    "reviewerCheck": "",
+    "safetyIntro": "",
+    "safetyTitle": "",
+    "searchKeys": "",
+    "shareIntro": "",
+    "shareText": "",
+    "shareTitle": "",
+    "sourceColumn": "",
+    "stepsIntro": "",
+    "stepsTitle": "",
+    "subtitle": "",
+    "title": "",
+    "translatedOf": "",
+    "validOk": "",
+    "validate": "",
+    "validationTitle": "",
+    "wrong": "",
+    "yourColumn": ""
+  }
+}

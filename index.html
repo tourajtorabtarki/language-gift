@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هدیهٔ زبان 🎁🌍 — Language Gift</title>
+<style>
+:root{--bg:#0b1220;--card:#16213a;--card2:#1d2c4d;--ink:#f4f7ff;--muted:#a9b8d8;--acc:#ffb84d;--good:#4ade80;--bad:#f87171;--line:#2b3d66}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 8px}h1{margin:0;font-size:2.2rem}.sub{color:var(--acc);font-weight:700}.intro{color:var(--muted);max-width:680px;margin:10px auto}
+.langbar{display:flex;gap:8px;justify-content:center;margin:14px 0}
+button{background:var(--acc);color:#20140a;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:1rem}
+button.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.on{outline:3px solid var(--good)}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:20px 0}
+h2{margin-top:0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.card .icon{font-size:2.4rem}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.choices button{padding:8px 14px;font-size:.92rem}
+.feedback{min-height:1.6em;font-weight:700}.ok{color:var(--good)}.no{color:var(--bad)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#0a0f1e;color:var(--ink);font-size:1rem;font-family:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.scorebar{height:14px;background:#0a0f1e;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--good));width:0;transition:width .4s}
+.safety{background:#3a2410;border:1px solid #8a5a1e;border-radius:14px;padding:14px;margin-top:14px}
+footer{text-align:center;color:var(--muted);padding:20px}
+.filelabel{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+input[type=file]{display:none}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.erow .src{color:var(--muted);font-size:.95rem;direction:ltr;text-align:left}
+.erow .path{font-size:.78rem;color:var(--acc);direction:ltr;text-align:left}
+@media(max-width:640px){.erow{grid-template-columns:1fr}}
+canvas{max-width:100%;border-radius:16px;border:1px solid var(--line)}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:14px}
+.check input{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="title"></h1><div class="sub" id="subtitle"></div><p class="intro" id="intro"></p>
+  <div class="langbar"><button id="langFa" class="ghost">فارسی</button><button id="langEn" class="ghost">English</button></div>
+  <p class="feedback ok" id="appliedNote"></p>
+</header>
+
+<section><h2 id="stepsTitle"></h2><p class="muted" id="stepsIntro"></p><div class="grid" id="steps"></div>
+<div class="row">
+<button id="dlFa" class="ghost"></button><button id="dlEn" class="ghost"></button><button id="dlTemplate" class="ghost"></button>
+</div></section>
+
+<section><h2 id="editorTitle"></h2><p class="muted" id="editorIntro"></p><p class="muted" id="editorHint"></p>
+<label id="metaCodeLabel"></label><input id="metaCode" placeholder="tr">
+<label id="metaNameLabel"></label><input id="metaName" placeholder="Türkçe">
+<label id="metaDirLabel"></label><select id="metaDir"><option value="ltr" id="dirLtrOpt"></option><option value="rtl" id="dirRtlOpt"></option></select>
+<label class="check"><input type="checkbox" id="reviewerCheck"> <span id="reviewerLabel"></span></label>
+<div style="margin-top:16px"><span id="progressLabel"></span>: <b id="progressText">0%</b> (<span id="progressCount"></span>)</div>
+<div class="scorebar"><i id="progressBar"></i></div>
+<label id="searchLabel"></label><input id="searchKeys">
+<label class="check"><input type="checkbox" id="onlyMissing"> <span id="onlyMissingLabel"></span></label>
+<div class="erow" style="font-weight:800"><div id="sourceColumn"></div><div id="yourColumn"></div></div>
+<div id="editorRows"></div>
+<div class="row">
+<button id="validateBtn"></button><button id="applyBtn"></button><button id="exportBtn" class="ghost"></button>
+<label class="filelabel" for="editorFile" id="importPackLabel"></label><input type="file" id="editorFile" accept=".json,application/json">
+<button id="clearBtn" class="ghost"></button>
+</div>
+<h3 id="validationTitle"></h3><p class="feedback" id="validationOut"></p><ul id="validationList"></ul>
+</section>
+
+<section><h2 id="safetyTitle"></h2><p class="muted" id="safetyIntro"></p><div class="safety" id="safetyBox"></div></section>
+
+<section><h2 id="shareTitle"></h2><p class="muted" id="shareIntro"></p>
+<div class="row"><button id="copyShareBtn"></button><span class="feedback" id="copyFeedback"></span></div>
+<p id="shareTextOut" class="card" style="text-align:start"></p>
+<h3 id="contributeTitle"></h3><p class="muted" id="contributeIntro"></p>
+<h3 id="giftCardTitle"></h3><canvas id="giftCanvas" width="900" height="520"></canvas>
+<div class="row"><button id="downloadCardBtn" class="ghost"></button></div></section>
+
+<section><h2 id="quizTitle"></h2><p class="muted" id="quizIntro"></p><div id="quiz"></div></section>
+
+<section><h2 id="honestTitle"></h2><p id="honest"></p></section>
+
+<section><h2 id="langTitle"></h2><p class="muted" id="langIntro"></p>
+<div class="row">
+<label class="filelabel" for="packFile" id="importLabel"></label><input type="file" id="packFile" accept=".json,application/json">
+<button id="packExport" class="ghost"></button></div>
+<p class="feedback" id="packFeedback"></p></section>
+
+<footer id="footer"></footer>
+</div>
+<script src="locales/packs.js"></script>
+<script src="locales/pack-tools.js"></script>
+<script>
+(function(){
+'use strict';
+var T=window.TINA_PACK_TOOLS, PACKS=window.TINA_PACKS;
+var current=PACKS.fa, currentCode='fa';
+var values={}; // path -> translation string
+function $(id){return document.getElementById(id);}
+function esc(s){return T.escapeHtml(s);}
+function download(name,text,type){var b=new Blob([text],{type:type||'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+// Flatten reference (en) string leaves, skipping meta/icon/correct
+var FIELDS=[];
+(function walk(obj,path){
+  Object.keys(obj).forEach(function(k){
+    if(path===''&&k==='meta')return;
+    if(k==='icon'||k==='correct')return;
+    var v=obj[k],p=path?path+'.'+k:k;
+    if(Array.isArray(v))v.forEach(function(item,i){ if(typeof item==='string')FIELDS.push({path:p+'.'+i,src:item}); else walk(item,p+'.'+i); });
+    else if(v&&typeof v==='object')walk(v,p);
+    else if(typeof v==='string')FIELDS.push({path:p,src:v});
+  });
+})(PACKS.en,'');
+function setPath(obj,path,val){var parts=path.split('.'),o=obj;for(var i=0;i<parts.length-1;i++){var k=isNaN(parts[i])?parts[i]:+parts[i];o=o[k];}var last=parts[parts.length-1];o[isNaN(last)?last:+last]=val;}
+function getPath(obj,path){var o=obj;path.split('.').forEach(function(p){o=o==null?undefined:o[isNaN(p)?p:+p];});return o;}
+function buildPack(){
+  var pack=T.blankTemplate(PACKS.en);
+  FIELDS.forEach(function(f){setPath(pack,f.path,values[f.path]||'');});
+  pack.meta={code:$('metaCode').value.trim()||'xx',name:$('metaName').value.trim()||'Your language',
+    dir:$('metaDir').value,reviewed:false,safetyReviewed:$('reviewerCheck').checked};
+  return pack;
+}
+function progress(){
+  var done=FIELDS.filter(function(f){return (values[f.path]||'').trim();}).length;
+  var pct=FIELDS.length?Math.round(done/FIELDS.length*100):0;
+  $('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'%';
+  $('progressCount').textContent=done+' / '+FIELDS.length+' '+current.ui.translatedOf+' '+FIELDS.length;
+  drawCard(pct,done);
+  return {done:done,pct:pct};
+}
+function renderEditor(){
+  var q=$('searchKeys').value.trim().toLowerCase(), only=$('onlyMissing').checked;
+  var html='';
+  FIELDS.forEach(function(f){
+    var val=values[f.path]||'';
+    if(only&&val.trim())return;
+    if(q&&f.src.toLowerCase().indexOf(q)<0&&f.path.toLowerCase().indexOf(q)<0)return;
+    html+='<div class="erow"><div><div class="path">'+esc(f.path)+'</div><div class="src">'+esc(f.src)+'</div></div>'+
+      '<input data-path="'+esc(f.path)+'" value="'+esc(val).replace(/"/g,'&quot;')+'" dir="auto"></div>';
+  });
+  $('editorRows').innerHTML=html;
+  Array.prototype.forEach.call($('editorRows').querySelectorAll('input'),function(inp){
+    inp.addEventListener('input',function(){values[inp.getAttribute('data-path')]=inp.value;progress();});
+  });
+}
+function drawCard(pct,done){
+  var c=$('giftCanvas'),x=c.getContext('2d');
+  x.fillStyle='#16213a';x.fillRect(0,0,900,520);
+  x.fillStyle='#ffb84d';x.font='bold 54px system-ui';x.textAlign='center';
+  x.fillText('🎁🌍',450,110);
+  x.fillStyle='#f4f7ff';x.font='bold 46px system-ui';
+  x.fillText(current.ui.giftCard,450,200);
+  x.font='36px system-ui';x.fillStyle='#a9b8d8';
+  var name=$('metaName').value.trim()||'—';
+  x.fillText(name+'  •  '+($('metaCode').value.trim()||'xx'),450,280);
+  x.fillStyle='#4ade80';x.font='bold 64px system-ui';
+  x.fillText(pct+'%',450,380);
+  x.fillStyle='#a9b8d8';x.font='28px system-ui';
+  x.fillText(done+' / '+FIELDS.length,450,440);
+}
+function validate(show){
+  var pack=buildPack(),res=T.validatePack(pack,PACKS.en);
+  if(show){
+    $('validationOut').textContent=(res.ok?current.ui.validOk:'⚠️')+' — '+res.missing.length+' '+current.ui.missingKeys+'، '+res.errors.length+' '+current.ui.errorsFound;
+    $('validationOut').className='feedback '+(res.ok?'ok':'no');
+    $('validationList').innerHTML=res.errors.concat(res.missing.slice(0,12)).map(function(e){return '<li>'+esc(e)+'</li>';}).join('');
+  }
+  return {pack:pack,res:res};
+}
+function render(){
+  var u=current.ui;
+  document.documentElement.lang=current.meta.code;document.documentElement.dir=current.meta.dir;
+  $('title').textContent=u.title;$('subtitle').textContent=u.subtitle;$('intro').textContent=u.intro;
+  $('langFa').className='ghost'+(currentCode==='fa'?' on':'');$('langEn').className='ghost'+(currentCode==='en'?' on':'');
+  $('stepsTitle').textContent=u.stepsTitle;$('stepsIntro').textContent=u.stepsIntro;
+  $('steps').innerHTML=current.steps.map(function(s){return '<div class="card"><div class="icon">'+esc(s.icon)+'</div><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.text)+'</p></div>';}).join('');
+  $('dlFa').textContent=u.downloadFa;$('dlEn').textContent=u.downloadEn;$('dlTemplate').textContent=u.downloadTemplate;
+  $('editorTitle').textContent=u.editorTitle;$('editorIntro').textContent=u.editorIntro;$('editorHint').textContent=u.editorHint;
+  $('metaCodeLabel').textContent=u.metaCode;$('metaNameLabel').textContent=u.metaName;$('metaDirLabel').textContent=u.metaDir;
+  $('dirLtrOpt').textContent=u.dirLtr;$('dirRtlOpt').textContent=u.dirRtl;$('reviewerLabel').textContent=u.reviewerCheck;
+  $('progressLabel').textContent=u.progress;$('searchLabel').textContent=u.searchKeys;$('searchKeys').placeholder=u.searchKeys;
+  $('onlyMissingLabel').textContent=u.onlyMissing;$('sourceColumn').textContent=u.sourceColumn;$('yourColumn').textContent=u.yourColumn;
+  $('validateBtn').textContent=u.validate;$('applyBtn').textContent=u.applyPreview;$('exportBtn').textContent=u.exportPack;
+  $('importPackLabel').textContent=u.importPack;$('clearBtn').textContent=u.clearEditor;$('validationTitle').textContent=u.validationTitle;
+  $('safetyTitle').textContent=u.safetyTitle;$('safetyIntro').textContent=u.safetyIntro;
+  $('safetyBox').innerHTML=Object.keys(current.safety).map(function(k){return '<p>🛡️ '+esc(current.safety[k])+'</p>';}).join('');
+  $('shareTitle').textContent=u.shareTitle;$('shareIntro').textContent=u.shareIntro;
+  $('copyShareBtn').textContent=u.copyShare;$('shareTextOut').textContent=u.shareText;
+  $('contributeTitle').textContent=u.contributeTitle;$('contributeIntro').textContent=u.contributeIntro;
+  $('giftCardTitle').textContent=u.giftCard;$('downloadCardBtn').textContent=u.downloadCard;
+  $('quizTitle').textContent=u.quizTitle;$('quizIntro').textContent=u.quizIntro;
+  $('quiz').innerHTML=current.quiz.map(function(item,qi){
+    return '<div class="card" style="text-align:start;margin:12px 0"><b>'+esc(item.q)+'</b><div class="choices">'+
+      item.options.map(function(op,oi){return '<button class="ghost" data-q="'+qi+'" data-o="'+oi+'">'+esc(op)+'</button>';}).join('')+
+      '</div><p class="feedback" id="quizFb'+qi+'"></p></div>';
+  }).join('');
+  Array.prototype.forEach.call($('quiz').querySelectorAll('button'),function(btn){
+    btn.addEventListener('click',function(){
+      var qi=+btn.getAttribute('data-q'),oi=+btn.getAttribute('data-o'),item=current.quiz[qi],fb=$('quizFb'+qi);
+      var ok=oi===item.correct;
+      fb.textContent=(ok?current.ui.correct:current.ui.wrong)+' '+item.why;
+      fb.className='feedback '+(ok?'ok':'no');
+    });
+  });
+  $('honestTitle').textContent=u.honestTitle;$('honest').textContent=u.honest;
+  $('langTitle').textContent=u.langTitle;$('langIntro').textContent=u.langIntro;
+  $('importLabel').textContent=u.importLabel;$('packExport').textContent=u.packExport;
+  $('footer').textContent=u.footer;
+  renderEditor();progress();
+}
+function setLang(code){current=PACKS[code];currentCode=code;$('appliedNote').textContent='';render();}
+$('langFa').addEventListener('click',function(){setLang('fa');});
+$('langEn').addEventListener('click',function(){setLang('en');});
+$('dlFa').addEventListener('click',function(){download('fa.json',JSON.stringify(PACKS.fa,null,2));});
+$('dlEn').addEventListener('click',function(){download('en.json',JSON.stringify(PACKS.en,null,2));});
+$('dlTemplate').addEventListener('click',function(){download('template.json',JSON.stringify(T.blankTemplate(PACKS.en),null,2));});
+$('searchKeys').addEventListener('input',renderEditor);
+$('onlyMissing').addEventListener('change',renderEditor);
+['metaCode','metaName','metaDir'].forEach(function(id){$(id).addEventListener('input',progress);$(id).addEventListener('change',progress);});
+$('validateBtn').addEventListener('click',function(){validate(true);});
+$('applyBtn').addEventListener('click',function(){
+  var v=validate(true);if(!v.res.ok)return;
+  current=T.mergePack(v.pack,PACKS.en);currentCode='custom';render();
+  $('appliedNote').textContent=PACKS.en.ui.appliedNote;
+});
+$('exportBtn').addEventListener('click',function(){
+  var pack=buildPack();download((pack.meta.code||'xx')+'.json',JSON.stringify(pack,null,2));
+});
+$('clearBtn').addEventListener('click',function(){values={};renderEditor();progress();});
+function loadIntoEditor(pack){
+  values={};
+  FIELDS.forEach(function(f){var v=getPath(pack,f.path);if(typeof v==='string')values[f.path]=v;});
+  if(pack.meta){$('metaCode').value=pack.meta.code||'';$('metaName').value=pack.meta.name||'';
+    $('metaDir').value=pack.meta.dir==='rtl'?'rtl':'ltr';$('reviewerCheck').checked=pack.meta.safetyReviewed===true;}
+  renderEditor();progress();validate(true);
+}
+$('editorFile').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  file.text().then(function(text){
+    try{loadIntoEditor(JSON.parse(text));}
+    catch(err){$('validationOut').textContent='⚠️ JSON';$('validationOut').className='feedback no';}
+  });
+});
+$('copyShareBtn').addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(current.ui.shareText);
+  $('copyFeedback').textContent=current.ui.copied;$('copyFeedback').className='feedback ok';
+});
+$('downloadCardBtn').addEventListener('click',function(){
+  var a=document.createElement('a');a.href=$('giftCanvas').toDataURL('image/png');a.download='language-gift-card.png';a.click();
+});
+$('packFile').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  file.text().then(function(text){
+    try{
+      var pack=JSON.parse(text),res=T.validatePack(pack,PACKS.en);
+      if(!res.ok){$('packFeedback').textContent='⚠️ '+res.errors.join('، ');$('packFeedback').className='feedback no';return;}
+      current=T.mergePack(pack,PACKS.en);currentCode='custom';render();
+      $('packFeedback').textContent=current.ui.appliedNote;$('packFeedback').className='feedback ok';
+    }catch(err){$('packFeedback').textContent='⚠️ JSON';$('packFeedback').className='feedback no';}
+  });
+});
+$('packExport').addEventListener('click',function(){
+  download((current.meta.code||'pack')+'.json',JSON.stringify(current,null,2));
+});
+render();
+})();
+</script>
+</body>
+</html>
